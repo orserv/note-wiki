@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM-Wiki 个人笔记</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- 网页图标：使用 emoji 作为 favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>" type="image/svg+xml">
+    <!-- Markdown 解析库：用于将 AI 生成的 Markdown 内容渲染为 HTML -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- ==================== 左侧边栏 ==================== -->
+        <!-- 包含：新建笔记、分类筛选、笔记列表 -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>📝 LLM-Wiki</h2>
+                <span class="subtitle">个人智能笔记</span>
+            </div>
+
+            <!-- 新建笔记按钮 -->
+            <button class="btn btn-primary btn-full" id="newNoteBtn">
+                <span>✏️</span> 新建笔记
+            </button>
+
+            <hr class="divider">
+
+            <!-- 分类筛选区域 -->
+            <div class="filter-section">
+                <h3>📂 分类筛选</h3>
+                <div class="category-tags" id="categoryTags">
+                    <!-- 分类标签由 JS 动态生成 -->
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- 笔记列表区域 -->
+            <div class="note-list-section">
+                <h3>📋 笔记列表 <span class="note-count" id="noteCount">0</span></h3>
+                <div class="note-list" id="noteList">
+                    <!-- 笔记列表由 JS 动态生成 -->
+                </div>
+            </div>
+
+            <!-- 主题切换 -->
+            <div class="sidebar-footer">
+                <button class="btn btn-icon" id="themeBtn" title="切换主题">🌙</button>
+            </div>
+        </aside>
+
+        <!-- ==================== 主内容区 ==================== -->
+        <!-- 包含：笔记阅读区 + 追问对话区 -->
+        <main class="main-content" id="mainContent">
+            <!-- 空状态：未选择笔记时显示 -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">📝</div>
+                <h2>欢迎使用 LLM-Wiki</h2>
+                <p>点击「新建笔记」创建你的第一篇智能笔记</p>
+                <p>AI 将帮你生成结构化的笔记内容</p>
+            </div>
+
+            <!-- 笔记详情视图（默认隐藏） -->
+            <div class="note-view" id="noteView" style="display: none;">
+                <!-- 顶部导航栏 -->
+                <header class="note-header">
+                    <div class="note-header-left">
+                        <button class="btn btn-icon" id="backBtn" title="返回">←</button>
+                        <div class="note-meta">
+                            <h1 id="noteTitle">笔记标题</h1>
+                            <span class="note-info" id="noteInfo">分类 · 创建时间</span>
+                        </div>
+                    </div>
+                    <div class="note-header-right">
+                        <button class="btn btn-secondary" id="editBtn">✏️ 编辑</button>
+                        <button class="btn btn-danger" id="deleteNoteBtn">🗑️ 删除</button>
+                    </div>
+                </header>
+
+                <!-- 笔记内容 + 追问区（双栏布局） -->
+                <div class="note-body">
+                    <!-- 左侧：笔记正文 -->
+                    <div class="note-content-area">
+                        <div class="note-content markdown-body" id="noteContent">
+                            <!-- Markdown 渲染后的 HTML 内容 -->
+                        </div>
+                    </div>
+
+                    <!-- 右侧：追问对话 -->
+                    <div class="ask-panel">
+                        <div class="ask-header">
+                            <h3>💬 智能追问</h3>
+                            <span class="ask-hint">针对这篇笔记向 AI 提问</span>
+                        </div>
+
+                        <!-- 问答历史 -->
+                        <div class="qa-history" id="qaHistory">
+                            <!-- 问答记录由 JS 动态生成 -->
+                        </div>
+
+                        <!-- 输入框 -->
+                        <div class="ask-input-area">
+                            <input type="text"
+                                   class="ask-input"
+                                   id="askInput"
+                                   placeholder="输入你的问题..."
+                                   autocomplete="off">
+                            <button class="btn btn-send" id="askBtn">➤</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 编辑视图（默认隐藏） -->
+            <div class="note-edit" id="noteEdit" style="display: none;">
+                <header class="edit-header">
+                    <h2 id="editTitle">📝 新建笔记</h2>
+                    <div class="edit-actions">
+                        <button class="btn btn-secondary" id="cancelEditBtn">取消</button>
+                        <button class="btn btn-primary" id="saveNoteBtn">💾 保存</button>
+                    </div>
+                </header>
+                <div class="edit-body">
+                    <input type="text"
+                           class="edit-title-input"
+                           id="editTitleInput"
+                           placeholder="输入笔记标题..."
+                           autocomplete="off">
+                    <textarea class="edit-content-input"
+                              id="editContentInput"
+                              placeholder="输入笔记内容（留空则由 AI 根据标题自动生成）..."></textarea>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
